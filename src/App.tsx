@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { open, save } from '@tauri-apps/plugin-dialog';
+import { open } from "@tauri-apps/plugin-dialog";
 import { ArrowDownToLine, CheckCircle2, FileImage, FolderOpen, ImagePlus, LoaderCircle, ShieldCheck, Sparkles, X, Zap } from 'lucide-react';
 
 type Job = { id: string; path: string; status: 'Ready'|'Converting'|'Done'|'Error'; output?: string; error?: string };
@@ -50,7 +50,7 @@ export default function App() {
     }
     setBusy(false); setMessage('Queue finished');
   }
-  async function revealOutput() { if(outDir) await invoke('open_folder',{path:outDir}); else await chooseOutput(); }
+
   return <main className="shell">
     <header className="top"><div className="brand"><div className="logo"><Sparkles size={21}/></div><div><b>SnapScale</b><small>LOCAL IMAGE UTILITY</small></div></div><div className="privacy"><ShieldCheck size={15}/> Images stay on this device</div></header>
     <section className="hero"><div><div className="eyebrow"><Zap size={14}/> FAST · PRIVATE · OFFLINE</div><h1>Images, <span>ready.</span></h1><p>Convert your images to clean, lossless PNG files without uploading them anywhere.</p></div><div className="hero-mark"><FileImage size={54}/><span>PNG</span></div></section>
