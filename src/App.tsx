@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { open } from "@tauri-apps/plugin-dialog";
 import { ArrowDownToLine, CheckCircle2, FileImage, FolderOpen, ImagePlus, LoaderCircle, ShieldCheck, Sparkles, X, Zap } from 'lucide-react';
 
 type Job = { id: string; path: string; status: 'Ready'|'Converting'|'Done'|'Error'; output?: string; error?: string };
